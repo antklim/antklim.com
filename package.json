@@ -1,0 +1,37 @@
+{
+  "name": "antklim.com",
+  "private": true,
+  "description": "Anton Klimenko personal site",
+  "homepage": "https://github.com/antklim/antklim.com#readme",
+  "bugs": {
+    "url": "https://github.com/antklim/antklim.com/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/antklim/antklim.com.git"
+  },
+  "author": "Anton Klimenko <antklim@gmail.com>",
+  "type": "module",
+  "scripts": {
+    "build": "lume build",
+    "serve": "lume build -s"
+  },
+  "dependencies": {
+    "@lumeland/core": "^1.0.5",
+    "@lumeland/lume": "^4.0.3",
+    "@lumeland/plugin-date": "^1.0.0",
+    "@lumeland/plugin-prism": "^1.0.0",
+    "@lumeland/plugin-search": "^1.0.0",
+    "prismjs": "^1.30.0",
+    "ventojs": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/prismjs": "^1.26.6",
+    "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
+  }
+}

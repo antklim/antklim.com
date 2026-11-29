@@ -1,8 +1,8 @@
-import lume from "lume/mod.ts";
-import date from "lume/plugins/date.ts";
-import search from "lume/plugins/search.ts";
-import prism from "lume/plugins/prism.ts";
-
+import { lstatSync, readdirSync } from "node:fs";
+import lume from "@lumeland/lume";
+import date from "@lumeland/plugin-date";
+import prism from "@lumeland/plugin-prism";
+import search from "@lumeland/plugin-search";
 import "prismjs/components/prism-zig.js";
 
 const site = lume({
@@ -19,11 +19,13 @@ site.use(prism({
   },
 }));
 
-for await (const dirEntry of Deno.readDir("./src/_assets/img")) {
-  if (dirEntry.isFile) {
-    site.add(`_assets/img/${dirEntry.name}`, `/img/${dirEntry.name}`);
-  }
-}
+const imgAssetsDir = "./src/_assets/img";
+readdirSync(imgAssetsDir)
+  .filter((entry) => lstatSync(`${imgAssetsDir}/${entry}`).isFile())
+  .forEach((fileName) => {
+    site.add(`_assets/img/${fileName}`, `/img/${fileName}`);
+  });
+
 site.add("_assets/favicon.ico");
 site.add("_assets/css/main.css", "/css/main.css");
 
