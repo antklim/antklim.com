@@ -6,3 +6,6 @@ pages_build_output_dir = "./_site"
 
 [previews.vars]
 ENVIRONMENT = "preview"
+
+[assets]
+directory = "./_site"
