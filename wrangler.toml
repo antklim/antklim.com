@@ -1,9 +1,4 @@
+"$schema" = "./node_modules/wrangler/config-schema.json"
 name = "antklim-com"
 compatibility_date = "2026-12-10"
 pages_build_output_dir = "./_site"
-
-[previews.vars]
-ENVIRONMENT = "preview"
-
-[assets]
-directory = "./_site"
