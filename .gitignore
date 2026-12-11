@@ -3,4 +3,3 @@ _cache
 .env
 .DS_Store
 node_modules
-__wrangler.toml
