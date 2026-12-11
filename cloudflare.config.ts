@@ -10,6 +10,9 @@ export default defineConfig((ctx) => {
       env: {
         ENVIRONMENT: bindings.text(env),
       },
+      assets: {
+        notFoundHandling: "404-page",
+      },
     },
   };
 });
